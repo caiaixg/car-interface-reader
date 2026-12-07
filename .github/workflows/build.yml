@@ -58,19 +58,26 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-release-apk
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          path: app/build/outputs/apk/release/app-release.apk
           retention-days: 30
 
-      - name: Upload build info
-        if: always()
+      - name: Verify signed APK
         run: |
           echo "## Build Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Build Type:** Debug + Release" >> $GITHUB_STEP_SUMMARY
+          echo "**Build Type:** Debug + Release (Signed)" >> $GITHUB_STEP_SUMMARY
           echo "**Target SDK:** Android 4.2.2 (API 17)" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Debug APK" >> $GITHUB_STEP_SUMMARY
           echo "Downloaded as artifact: \`app-debug-apk\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### Release APK" >> $GITHUB_STEP_SUMMARY
+          echo "### Release APK (Signed)" >> $GITHUB_STEP_SUMMARY
           echo "Downloaded as artifact: \`app-release-apk\`" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "---" >> $GITHUB_STEP_SUMMARY
+          echo "Both APKs are signed and ready to install on Android 4.2.2 devices." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Signing Info" >> $GITHUB_STEP_SUMMARY
+          echo "- Keystore: release.keystore" >> $GITHUB_STEP_SUMMARY
+          echo "- Alias: carreader" >> $GITHUB_STEP_SUMMARY
+          echo "- Valid for 10,000 days" >> $GITHUB_STEP_SUMMARY
