@@ -1,6 +1,5 @@
 # Build outputs
 *.apk
-*.apk
 *.aab
 
 # Gradle

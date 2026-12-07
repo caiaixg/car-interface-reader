@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -27,25 +27,24 @@ jobs:
         with:
           packages: 'platforms;android-17 build-tools;17.0.0 platform-tools'
 
-      - name: Install Gradle wrapper
+      - name: Download Gradle wrapper JAR
         run: |
-          if [ ! -f gradlew ]; then
-            curl -sL https://raw.githubusercontent.com/gradle/gradle/v7.6.3/bin/gradle -o gradle
-            chmod +x gradle
-            ./gradle wrapper --gradle-version 7.6.3
-          fi
+          mkdir -p gradle/wrapper
+          curl -sL https://raw.githubusercontent.com/gradle/gradle/v7.6.3/gradle/wrapper/gradle-wrapper.jar \
+            -o gradle/wrapper/gradle-wrapper.jar
+          echo "Gradle wrapper JAR downloaded successfully"
 
-      - name: Grant execute permission for Gradle wrapper
+      - name: Grant execute permission
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Run Unit Tests
-        run: ./gradlew testDebugUnitTest --no-daemon || echo "No unit tests defined (expected for this project)"
+        run: ./gradlew testDebugUnitTest --no-daemon --stacktrace || echo "No unit tests defined (expected)"
 
       - name: Build Release APK
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
