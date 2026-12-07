@@ -137,7 +137,7 @@ public class MainActivity extends Activity {
             while (interfaces.hasMoreElements()) {
                 NetworkInterface ni = interfaces.nextElement();
                 String name = ni.getName();
-                String hwAddr = ni.getHardwareAddress();
+                byte[] hwAddr = ni.getHardwareAddress();
                 List<InetAddress> addresses = Collections.list(ni.getInetAddresses());
 
                 sb.append("接口: ").append(name).append("\n");
