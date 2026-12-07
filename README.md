@@ -109,23 +109,49 @@ adb install bin/CarInterfaceReader-aligned.apk
 
 ---
 
+## GitHub Actions 自动化构建
+
+本项目已配置 CI/CD 流水线，代码推送到 GitHub 后自动执行：
+
+- ✅ **代码构建** — Gradle 自动编译 Debug 和 Release APK
+- ✅ **单元测试** — 运行所有单元测试
+- ✅ **打包上传** — APK 作为 artifact 上传，可下载安装
+
+### 工作流文件
+`.github/workflows/build.yml`
+
+### 触发方式
+- 推送到 `master` / `main` 分支
+- 创建 Pull Request
+- 手动触发（workflow_dispatch）
+
+### 查看构建状态
+https://github.com/caiaixg/car-interface-reader/actions
+
+### 下载 APK
+构建完成后，在 Actions 页面点击对应 run → **Artifacts** → 下载 `app-debug-apk` 或 `app-release-apk`
+
+---
+
 ## 文件结构
 
 ```
 CarInterfaceReader/
+├── .github/workflows/build.yml  # GitHub Actions CI/CD
 ├── README.md                    # 本文件
-├── read_interfaces.bat         # Windows ADB 脚本
+├── read_interfaces.bat          # Windows ADB 脚本
 ├── read_interfaces.sh           # Linux/macOS ADB 脚本
 ├── app/
-│   ├── src/main/
-│   │   ├── AndroidManifest.xml  # 应用清单
-│   │   ├── java/com/carreader/
-│   │   │   └── MainActivity.java # 主程序（读取所有接口）
-│   │   └── res/
-│   │       ├── layout/
-│   │       │   └── activity_main.xml  # 界面布局
-│   │       └── values/
-│   │           └── strings.xml
+│   ├── build.gradle
+│   └── src/main/
+│       ├── AndroidManifest.xml  # 应用清单
+│       ├── java/com/carreader/
+│       │   └── MainActivity.java # 主程序（读取所有接口）
+│       └── res/
+│           ├── layout/
+│           │   └── activity_main.xml  # 界面布局
+│           └── values/
+│               └── strings.xml
 ```
 
 ---
