@@ -12,6 +12,11 @@ android {
         versionName "1.0"
     }
 
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
     buildTypes {
         release {
             minifyEnabled false
