@@ -29,10 +29,11 @@ jobs:
 
       - name: Download Gradle wrapper JAR
         run: |
-          mkdir -p gradle/wrapper
+          echo "Downloading gradle-wrapper.jar..."
           curl -sL https://raw.githubusercontent.com/gradle/gradle/v7.6.3/gradle/wrapper/gradle-wrapper.jar \
             -o gradle/wrapper/gradle-wrapper.jar
-          echo "Gradle wrapper JAR downloaded successfully"
+          ls -la gradle/wrapper/gradle-wrapper.jar
+          echo "Done."
 
       - name: Grant execute permission
         run: chmod +x gradlew
