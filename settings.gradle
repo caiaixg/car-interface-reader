@@ -1,0 +1,2 @@
+rootProject.name = "CarInterfaceReader"
+include ':app'
